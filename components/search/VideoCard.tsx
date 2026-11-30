@@ -10,6 +10,7 @@ import { LatencyBadge } from '@/components/ui/LatencyBadge';
 import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 
 import { Video } from '@/lib/types';
+import { panSearchUrl } from '@/lib/constants/site';
 
 interface VideoCardProps {
     video: Video;
@@ -107,6 +108,23 @@ export const VideoCard = memo<VideoCardProps>(({
                                 size={16}
                                 className="shadow-md"
                             />
+                        </div>
+
+                        {/* Netdisk Search Button - Top Right, below favorite */}
+                        <div className={`absolute top-11 right-2 z-20 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                            <button
+                                type="button"
+                                title="找网盘资源"
+                                aria-label="找网盘资源"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.open(panSearchUrl(video.vod_name), '_blank', 'noopener');
+                                }}
+                                className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--glass-bg)] backdrop-blur border border-[var(--glass-border)] text-[var(--text-color)] shadow-md hover:brightness-110 active:scale-95 transition-all"
+                            >
+                                <Icons.Cloud size={16} />
+                            </button>
                         </div>
 
                         {/* Overlay */}

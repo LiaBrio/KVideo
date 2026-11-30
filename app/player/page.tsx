@@ -8,11 +8,13 @@ import { VideoMetadata } from '@/components/player/VideoMetadata';
 import { EpisodeList } from '@/components/player/EpisodeList';
 import { PlayerError } from '@/components/player/PlayerError';
 import { useVideoPlayer } from '@/lib/hooks/useVideoPlayer';
+import { panSearchUrl } from '@/lib/constants/site';
 import { useHistoryStore } from '@/lib/store/history-store';
 import { WatchHistorySidebar } from '@/components/history/WatchHistorySidebar';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
 import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 import { PlayerNavbar } from '@/components/player/PlayerNavbar';
+import { Icons } from '@/components/ui/Icon';
 import Image from 'next/image';
 
 function PlayerContent() {
@@ -140,6 +142,15 @@ function PlayerContent() {
                   <span className="text-sm text-[var(--text-color-secondary)]">
                     收藏这个视频
                   </span>
+                  <a
+                    href={panSearchUrl(videoData.vod_name || title || '')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-[var(--radius-2xl)] border border-[var(--glass-border)] bg-[var(--glass-bg)] text-sm font-semibold text-[var(--text-color)] transition-all duration-200 hover:shadow-[0_4px_12px_color-mix(in_srgb,var(--shadow-color)_70%,transparent)] active:scale-[0.98]"
+                  >
+                    <Icons.Cloud size={16} />
+                    找网盘资源
+                  </a>
                 </div>
               )}
             </div>
