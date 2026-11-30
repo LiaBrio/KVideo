@@ -8,6 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
 import { Icons } from '@/components/ui/Icon';
+import { proxyImageUrl } from '@/lib/utils/image-url';
 
 interface DoubanMovie {
   id: string;
@@ -49,14 +50,13 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
         <div className="relative aspect-[2/3] bg-[var(--glass-bg)] rounded-[var(--radius-2xl)]">
           {!imageError ? (
             <Image
-              src={movie.cover}
+              src={proxyImageUrl(movie.cover)}
               alt={movie.title}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-[var(--radius-2xl)]"
               sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
               loading="eager"
               unoptimized
-              referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
             />
           ) : !fallbackError ? (
