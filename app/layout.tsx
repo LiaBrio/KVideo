@@ -19,12 +19,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "KVideo 影视聚合 - 电影、电视剧、综艺、动漫多源搜索";
+const SITE_DESCRIPTION =
+  "KVideo 是多源影视聚合平台，64 个视频源一键切换，支持电影、电视剧、综艺、动漫搜索与在线播放，无需注册，打开即看。";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "KVideo - 视频聚合平台",
-  description: "Multi-source video aggregation platform with beautiful Liquid Glass UI",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: ["影视聚合", "电影搜索", "电视剧", "综艺", "动漫", "多源切换", "KVideo"],
+  applicationName: "KVideo",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    url: "/",
+    siteName: "KVideo",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/icon.png",
+        width: 1024,
+        height: 1024,
+        alt: "KVideo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/icon.png"],
+  },
   icons: {
     icon: '/icon.png',
+    apple: '/icon.png',
   },
   robots: isPubliclyIndexable()
     ? { index: true, follow: true }
@@ -37,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
         {/* Google AdSense - 使用 Script 组件会自动插入到 head 标签中 */}
         <Script

@@ -15,9 +15,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      // Home is the public page. Keep private, settings, playback, API,
-      // and query-string result URLs out of the crawl.
-      disallow: ['/secret', '/settings', '/player', '/api/', '/*?'],
+      // Keep private, settings, playback, and API routes out of the crawl.
+      // Query-string pages (search/detail) stay crawlable.
+      disallow: ['/secret', '/settings', '/player', '/api/'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
