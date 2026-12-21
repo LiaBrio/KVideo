@@ -71,12 +71,10 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
-        {/* Google AdSense - 使用 Script 组件会自动插入到 head 标签中 */}
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4044602309325996"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
+        {/* Monetag ads (Vignette / In-Page Push / Push, no popunder) */}
+        <script src="https://5gvci.com/act/files/tag.min.js?z=12537750" data-cfasync="false" async />
+        <script src="https://5gvci.com/act/files/tag.min.js?z=12537756" data-cfasync="false" async />
+        <script src="https://5gvci.com/act/files/tag.min.js?z=12537763" data-cfasync="false" async />
         {/* GA4 - 未配置 NEXT_PUBLIC_GA_ID 时不加载 */}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
