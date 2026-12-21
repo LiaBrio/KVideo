@@ -1,7 +1,7 @@
-// Monetag verification + push service worker (site tv.chainseek.top, zone 12537713)
+// Monetag verification + push service worker (site tv.chainseek.top, zone 12537763)
 self.options = {
     "domain": "5gvci.com",
-    "zoneId": 12537713
+    "zoneId": 12537763
 }
 self.lary = ""
 importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
